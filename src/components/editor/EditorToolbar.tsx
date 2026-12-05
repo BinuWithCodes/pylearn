@@ -44,9 +44,9 @@ export function EditorToolbar({
   };
 
   return (
-    <div className="h-11 bg-surface-panel-alt/90 border-b border-surface-border px-3 flex items-center justify-between gap-2 select-none">
+    <div className="min-h-11 py-1.5 bg-surface-panel-alt/90 border-b border-surface-border px-2.5 sm:px-3 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 select-none">
       {/* Left controls: Run & Submit */}
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
         <Button
           variant="primary"
           size="sm"

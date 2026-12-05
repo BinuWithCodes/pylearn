@@ -46,7 +46,7 @@ export function PipelineBlock({
         type="button"
         onClick={onConnectTarget}
         className={`
-          w-4 h-4 rounded-full border flex items-center justify-center transition-all -ml-5
+          w-5 h-5 sm:w-4 sm:h-4 rounded-full border flex items-center justify-center transition-all ml-0 sm:-ml-5 shrink-0
           ${hasIncomingWire ? 'bg-led-emerald border-led-emerald' : 'bg-surface-desktop border-surface-border hover:border-led-cyan'}
         `}
         title="Connect input here"
@@ -56,7 +56,7 @@ export function PipelineBlock({
       </button>
 
       {/* Block Body */}
-      <div className="flex items-center gap-2.5 flex-1">
+      <div className="flex items-center gap-2.5 flex-1 min-w-0">
         <div className="w-7 h-7 rounded-lg bg-surface-desktop flex items-center justify-center shrink-0 border border-surface-border">
           {getIcon()}
         </div>
@@ -75,7 +75,7 @@ export function PipelineBlock({
         type="button"
         onClick={onSelectAsSource}
         className={`
-          w-5 h-5 rounded-full border flex items-center justify-center transition-all -mr-5
+          w-6 h-6 sm:w-5 sm:h-5 rounded-full border flex items-center justify-center transition-all mr-0 sm:-mr-5 shrink-0
           ${isSelectedSource ? 'bg-led-cyan border-white shadow-[0_0_8px_rgba(56,189,248,0.8)] scale-110' : hasOutgoingWire ? 'bg-led-emerald border-led-emerald' : 'bg-surface-desktop border-surface-border hover:border-led-cyan'}
         `}
         title="Start wire from here"

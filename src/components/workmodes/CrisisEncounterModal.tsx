@@ -264,12 +264,12 @@ export function CrisisEncounterModal({
       role="dialog"
       aria-modal="true"
       aria-label="HearthOS Engineering Crisis & Work Modes"
-      className="fixed inset-0 top-11 z-modal bg-surface-desktop/85 backdrop-blur-md flex flex-col p-3 sm:p-5 overflow-hidden"
+      className="fixed inset-0 top-11 z-modal bg-surface-desktop/85 backdrop-blur-md flex flex-col p-2.5 sm:p-5 overflow-hidden"
     >
       <div className="w-full max-w-5xl mx-auto flex-1 bg-surface-panel border border-surface-border rounded-2xl shadow-2xl flex flex-col overflow-hidden">
         {/* Top Mode Bar */}
-        <div className="px-4 py-2.5 bg-surface-panel-alt border-b border-surface-border flex flex-wrap items-center justify-between gap-2 shrink-0">
-          <div className="flex flex-wrap items-center gap-1.5">
+        <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-surface-panel-alt border-b border-surface-border flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 min-w-0 flex-1">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = mode === tab.id;
@@ -278,7 +278,7 @@ export function CrisisEncounterModal({
                   key={tab.id}
                   type="button"
                   onClick={() => setMode(tab.id)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-code transition-colors ${
+                  className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-code transition-colors shrink-0 whitespace-nowrap ${
                     isActive
                       ? 'bg-led-violet/20 border border-led-violet text-led-violet font-bold'
                       : 'bg-surface-desktop border border-surface-border text-text-secondary hover:text-text-primary'

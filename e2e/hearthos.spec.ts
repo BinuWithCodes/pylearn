@@ -356,4 +356,45 @@ test.describe('Hearthstack Studio (Redesigned Platform) E2E Suite', () => {
     expect(consoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);
   });
+
+  test('Smartphone 360x740 responsiveness across all workspace views has zero horizontal clipping', async ({
+    page,
+  }) => {
+    const { consoleErrors, pageErrors } = attachErrorListeners(page);
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+
+    // Header has zero internal clipping
+    const headerOk = await page.evaluate(() => {
+      const hdr = document.querySelector('header');
+      return hdr ? hdr.scrollWidth <= hdr.clientWidth : false;
+    });
+    expect(headerOk).toBe(true);
+
+    const openDrawerView = async (btnRegex: RegExp) => {
+      await page.getByRole('button', { name: 'Workbench', exact: true }).last().click();
+      await page.getByRole('button', { name: btnRegex }).click();
+      await page.waitForTimeout(150);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth
+      );
+      expect(overflow).toBe(false);
+    };
+
+    await openDrawerView(/^Sim Lab$/i);
+    await openDrawerView(/^IDE & ASGI$/i);
+    // Scroll Dev IDE Output pane into view on mobile
+    await page.getByRole('button', { name: 'Output', exact: true }).scrollIntoViewIfNeeded();
+    await expect(page.getByRole('button', { name: 'Output', exact: true })).toBeVisible();
+
+    await openDrawerView(/^Blueprint Lab$/i);
+    await openDrawerView(/^DB & Telemetry$/i);
+    await openDrawerView(/^Ops & Incidents$/i);
+    await openDrawerView(/^Standup Queue$/i);
+    await openDrawerView(/^Evidence Locker$/i);
+    await openDrawerView(/^Settings$/i);
+
+    expect(consoleErrors).toEqual([]);
+    expect(pageErrors).toEqual([]);
+  });
 });

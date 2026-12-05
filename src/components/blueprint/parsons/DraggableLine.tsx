@@ -25,26 +25,26 @@ export function DraggableLine({
   hasIndentControl,
   isCorrectPlacement,
 }: DraggableLineProps) {
-  // 1 indent level = 24px
-  const paddingLeft = indent * 24;
-
   return (
     <div
       className={`
-        group relative flex items-center justify-between gap-3 p-2.5 rounded-lg border
+        group relative flex items-center justify-between gap-1.5 sm:gap-3 p-2 sm:p-2.5 rounded-lg border
         bg-surface-panel-alt/90 border-surface-border
         hover:border-led-cyan/50 hover:bg-surface-panel-hover
-        transition-colors select-none font-code text-xs
+        transition-colors select-none font-code text-[11px] sm:text-xs
         ${isCorrectPlacement === true ? 'border-led-emerald/60 bg-led-emerald/5' : ''}
         ${isCorrectPlacement === false ? 'border-led-amber/60 bg-led-amber/5' : ''}
       `}
     >
       {/* Left section: drag handle + move buttons + indented code */}
-      <div className="flex items-center gap-2 flex-1 min-w-0" style={{ paddingLeft: `${paddingLeft}px` }}>
+      <div
+        className="flex items-center gap-1.5 sm:gap-2 flex-1 min-w-0 pl-[calc(var(--parsons-indent)*12px)] sm:pl-[calc(var(--parsons-indent)*24px)]"
+        style={{ '--parsons-indent': indent } as React.CSSProperties}
+      >
         {/* Indent Guide Marker */}
         {indent > 0 && (
           <div
-            className="absolute top-0 bottom-0 border-l border-dashed border-led-cyan/30 pointer-events-none"
+            className="hidden sm:block absolute top-0 bottom-0 border-l border-dashed border-led-cyan/30 pointer-events-none"
             style={{ left: `${indent * 24 + 10}px` }}
           />
         )}

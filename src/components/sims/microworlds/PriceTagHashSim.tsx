@@ -136,10 +136,10 @@ export function PriceTagHashSim() {
   };
 
   return (
-    <div className="p-4 bg-surface-panel-alt rounded-xl border border-surface-border space-y-5">
-      <div className="flex items-center justify-between">
+    <div className="p-3 sm:p-4 bg-surface-panel-alt rounded-xl border border-surface-border space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-xs font-code text-led-emerald uppercase font-bold tracking-wider">
-          <Hash className="w-4 h-4" />
+          <Hash className="w-4 h-4 shrink-0" />
           <span>PriceTagHashSim — Hash Buckets & Sets</span>
         </div>
         <span className="text-[10px] font-code text-text-muted">
@@ -158,7 +158,7 @@ export function PriceTagHashSim() {
               type="text"
               value={searchKey}
               onChange={(e) => setSearchKey(e.target.value.toLowerCase())}
-              className="flex-1 px-3 py-1.5 rounded-lg bg-surface-panel border border-surface-border text-xs font-code text-text-primary focus:outline-none focus:border-led-cyan"
+              className="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-surface-panel border border-surface-border text-xs font-code text-text-primary focus:outline-none focus:border-led-cyan"
               placeholder="e.g. rice, dal, tea"
             />
           </div>

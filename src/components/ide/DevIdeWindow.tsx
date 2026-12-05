@@ -182,14 +182,14 @@ export function DevIdeWindow({ virtualRepo, onUpdateRepo, tourMode, onModeChange
       </div>
 
       {effectiveWorkspaceMode === 'asgi' ? (
-        <div className="flex-1 overflow-y-auto p-3 sm:p-4">
+        <div className="flex-1 overflow-y-auto p-3 sm:p-4 pb-20 lg:pb-4">
           <AsgiTesterPanel
             virtualRepo={repoFiles}
             code={repoFiles['kadai/app.py']}
           />
         </div>
       ) : effectiveWorkspaceMode === 'git' ? (
-        <div className="flex-1 overflow-y-auto p-3 sm:p-4">
+        <div className="flex-1 overflow-y-auto p-3 sm:p-4 pb-20 lg:pb-4">
           <GitTerminalSim
             initialRepo={repoFiles}
             onRepoChange={updateRepo}
@@ -232,9 +232,9 @@ export function DevIdeWindow({ virtualRepo, onUpdateRepo, tourMode, onModeChange
           </div>
 
           {/* Main Workspace Layout */}
-          <div className="flex-1 min-h-0 p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 overflow-hidden">
+          <div className="flex-1 min-h-0 p-3 sm:p-4 pb-20 lg:pb-4 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 overflow-y-auto lg:overflow-hidden">
             {/* Left Column: CodeMirror 6 Editor */}
-            <div className="lg:col-span-7 flex flex-col min-h-0 h-full relative">
+            <div className="lg:col-span-7 flex flex-col min-h-[260px] h-[300px] sm:h-[340px] lg:h-full relative">
               {status === 'loading' && (
                 <div className="absolute inset-0 z-10 bg-surface-desktop/90 backdrop-blur-sm flex flex-col items-center justify-center p-4 text-center rounded-xl border border-surface-border">
                   <Loader2 className="w-6 h-6 text-led-amber animate-spin mb-3" />
@@ -257,7 +257,7 @@ export function DevIdeWindow({ virtualRepo, onUpdateRepo, tourMode, onModeChange
             </div>
 
             {/* Right Column: Output & Diagnostics */}
-            <div className="lg:col-span-5 flex flex-col min-h-0 h-full bg-surface-panel border border-surface-border rounded-xl overflow-hidden">
+            <div className="lg:col-span-5 flex flex-col min-h-[220px] lg:min-h-0 lg:h-full bg-surface-panel border border-surface-border rounded-xl overflow-hidden">
               {/* Output Pane Tabs */}
               <div className="h-9 bg-surface-panel-alt border-b border-surface-border px-3 flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-1">

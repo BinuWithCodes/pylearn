@@ -146,8 +146,8 @@ export function MorningStandupModal({
         data-tour-target="tour-standup-queue"
         className={
           embedded
-            ? 'w-full bg-surface-panel rounded-lg border border-surface-border p-6 space-y-5'
-            : 'w-full max-w-lg bg-surface-panel-alt rounded-2xl border border-surface-border shadow-2xl p-6 space-y-5'
+            ? 'w-full bg-surface-panel rounded-lg border border-surface-border p-4 sm:p-6 space-y-5'
+            : 'w-full max-w-lg bg-surface-panel-alt rounded-2xl border border-surface-border shadow-2xl p-4 sm:p-6 space-y-5 max-h-[90dvh] overflow-y-auto'
         }
       >
         {/* Header */}
@@ -222,7 +222,7 @@ export function MorningStandupModal({
                   <span className="text-[11px] font-code text-text-muted block mb-2">
                     How well did you recall this?
                   </span>
-                  <div className="grid grid-cols-4 gap-2">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     <Button
                       variant="secondary"
                       size="sm"

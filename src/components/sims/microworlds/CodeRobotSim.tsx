@@ -204,10 +204,10 @@ print("__ROBOT_EVENTS__:" + json.dumps(_events))
   }, []);
 
   return (
-    <div className="p-4 bg-surface-panel-alt rounded-xl border border-surface-border space-y-5">
-      <div className="flex items-center justify-between">
+    <div className="p-3 sm:p-4 bg-surface-panel-alt rounded-xl border border-surface-border space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-xs font-code text-led-cyan uppercase font-bold tracking-wider">
-          <Bot className="w-4 h-4" />
+          <Bot className="w-4 h-4 shrink-0" />
           <span>CodeRobotSim — Warehouse Loops & Queues</span>
         </div>
         <span className="text-[10px] font-code text-text-muted">
@@ -219,12 +219,13 @@ print("__ROBOT_EVENTS__:" + json.dumps(_events))
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Left Column (8 cols): Warehouse Floor */}
         <div className="lg:col-span-8 p-3 bg-surface-desktop rounded-xl border border-surface-border space-y-2">
-          <div className="flex items-center justify-between text-[10px] font-code text-text-muted uppercase">
+          <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] font-code text-text-muted uppercase">
             <span>Aisle Grid (Aisle 0 & 1)</span>
             <span>Break on Obstacle • Continue on Empty</span>
           </div>
 
-          <div className="grid grid-cols-6 gap-2 pt-1">
+          <div className="overflow-x-auto pb-1">
+            <div className="grid grid-cols-6 gap-2 pt-1 min-w-[440px]">
             {gridCells.slice(0, 12).map((cell, idx) => {
               const isRobotHere = robotPos.x === cell.x && robotPos.y === cell.y;
 
@@ -263,6 +264,7 @@ print("__ROBOT_EVENTS__:" + json.dumps(_events))
                 </div>
               );
             })}
+            </div>
           </div>
 
           {/* Telemetry Log */}

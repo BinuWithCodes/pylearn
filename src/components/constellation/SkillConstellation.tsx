@@ -129,12 +129,12 @@ export function SkillConstellation({
   return (
     <div
       data-tour-target="tour-constellation-stage"
-      className="flex flex-col h-[calc(100vh-7.5rem)] min-h-[540px] rounded-lg overflow-hidden border border-surface-border bg-surface-panel"
+      className="flex flex-col h-[calc(100dvh-8.25rem)] sm:h-[calc(100dvh-7.5rem)] min-h-[420px] sm:min-h-[540px] rounded-lg overflow-hidden border border-surface-border bg-surface-panel"
     >
       {/* Unified Header Toolbar */}
       <div
         data-tour-target="tour-constellation-toolbar"
-        className="px-4 py-2.5 border-b border-surface-border bg-surface-panel-alt/60 flex flex-wrap items-center justify-between gap-2.5 shrink-0"
+        className="px-3 sm:px-4 py-2.5 border-b border-surface-border bg-surface-panel-alt/60 flex flex-wrap items-center justify-between gap-2 shrink-0"
       >
         <div className="flex flex-wrap items-center gap-2">
           {/* Graph vs Matrix Switch */}
@@ -184,17 +184,17 @@ export function SkillConstellation({
           />
         ) : (
           <div className="flex flex-wrap items-center gap-2">
-            <div className="relative">
+            <div className="relative w-full sm:w-auto">
               <Search className="w-3.5 h-3.5 text-text-muted absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t(ui.curriculum.searchPlaceholder)}
-                className="pl-8 pr-3 py-1 rounded-md bg-surface-desktop border border-surface-border text-xs text-text-primary placeholder:text-text-muted focus:outline-none focus:border-brand-copper w-56 sm:w-64"
+                className="pl-8 pr-3 py-1 rounded-md bg-surface-desktop border border-surface-border text-xs text-text-primary placeholder:text-text-muted focus:outline-none focus:border-brand-copper w-full sm:w-64"
               />
             </div>
-            <div className="inline-flex items-center gap-1 text-[11px] font-code">
+            <div className="flex flex-wrap items-center gap-1 text-[11px] font-code">
               {(['all', 'ready', 'mastered', 'coming-soon'] as StatusFilter[]).map((f) => (
                 <button
                   key={f}

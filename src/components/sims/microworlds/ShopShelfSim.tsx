@@ -106,10 +106,10 @@ export function ShopShelfSim() {
   const slicedItems = shelf.slice(sliceStart, sliceEnd);
 
   return (
-    <div className="p-4 bg-surface-panel-alt rounded-xl border border-surface-border space-y-5">
-      <div className="flex items-center justify-between">
+    <div className="p-3 sm:p-4 bg-surface-panel-alt rounded-xl border border-surface-border space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-xs font-code text-led-cyan uppercase font-bold tracking-wider">
-          <ShoppingBag className="w-4 h-4" />
+          <ShoppingBag className="w-4 h-4 shrink-0" />
           <span>ShopShelfSim — Kadai Shelf Lists & Array Costs</span>
         </div>
         <span className="text-[10px] font-code text-text-muted">

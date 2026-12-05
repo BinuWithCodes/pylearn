@@ -117,10 +117,10 @@ export function BigOPlayground() {
   const maxOps = 100000; // Cap visual display at 100k for SVG graph clarity
 
   return (
-    <div className="p-4 bg-surface-panel-alt rounded-xl border border-surface-border space-y-5">
-      <div className="flex items-center justify-between">
+    <div className="p-3 sm:p-4 bg-surface-panel-alt rounded-xl border border-surface-border space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-xs font-code text-led-cyan uppercase font-bold tracking-wider">
-          <TrendingUp className="w-4 h-4" />
+          <TrendingUp className="w-4 h-4 shrink-0" />
           <span>Big-O Playground — Kadai Scaling & Algorithmic Curves</span>
         </div>
         <span className="text-[10px] font-code text-text-muted">
@@ -134,7 +134,7 @@ export function BigOPlayground() {
           <span className="text-xs font-code text-text-primary">
             Input Size (N = Number of Kadai Orders):
           </span>
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <button
               onClick={() => setSelectedAlgo('all')}
               className={`px-2 py-0.5 rounded text-[10px] font-code ${

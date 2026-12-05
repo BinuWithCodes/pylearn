@@ -81,8 +81,8 @@ export function PlacementModal({
   const allAnswered = ONBOARDING_DIAGNOSTIC.every((q) => !!answers[q.id]);
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="w-full max-w-xl bg-surface-panel-alt rounded-2xl border border-surface-border shadow-2xl p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+      <div className="w-full max-w-xl bg-surface-panel-alt rounded-2xl border border-surface-border shadow-2xl p-4 sm:p-6 space-y-5 max-h-[90dvh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-surface-border">
           <div className="flex items-center gap-2">

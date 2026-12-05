@@ -45,12 +45,12 @@ export function TopTelemetryBar({
   const { language, toggleLanguage } = useLanguage();
 
   return (
-    <header className="h-11 w-full bg-surface-panel border-b border-surface-border px-3 lg:px-4 flex items-center justify-between gap-2 text-xs font-ui select-none z-status-bar shrink-0">
+    <header className="h-11 w-full bg-surface-panel border-b border-surface-border px-2.5 sm:px-3 lg:px-4 flex items-center justify-between gap-1.5 sm:gap-2 text-xs font-ui select-none z-status-bar shrink-0">
       {/* Left: Brand (mobile) + Breadcrumb */}
-      <div className="flex items-center gap-2 min-w-0">
+      <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink-0 lg:shrink">
         <div className="flex items-center gap-1.5 lg:hidden shrink-0">
-          <span className="w-2.5 h-2.5 rounded-sm bg-brand-copper" />
-          <span className="font-bold text-text-primary tracking-tight">Hearthstack</span>
+          <span className="w-2.5 h-2.5 rounded-sm bg-brand-copper shrink-0" />
+          <span className="font-bold text-text-primary tracking-tight text-[11px] sm:text-xs">Hearthstack</span>
         </div>
 
         <div className="hidden lg:flex items-center gap-2 text-text-muted font-code text-[11px] min-w-0">
@@ -74,12 +74,12 @@ export function TopTelemetryBar({
         onClick={onOpenCommandPalette}
         data-tour-target="tour-top-tools"
         aria-label="Open Command Palette"
-        className="flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-md bg-surface-panel-alt hover:bg-surface-panel-hover border border-surface-border text-text-muted hover:text-text-primary transition-colors w-auto sm:w-72 justify-between shrink-0"
+        className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1 rounded-md bg-surface-panel-alt hover:bg-surface-panel-hover border border-surface-border text-text-muted hover:text-text-primary transition-colors w-auto sm:w-72 justify-between min-w-0 shrink"
       >
         <span className="flex items-center gap-1.5 truncate text-[11px]">
           <Search className="w-3.5 h-3.5 text-brand-copper shrink-0" />
           <span className="hidden sm:inline truncate">Jump to node or tool...</span>
-          <span className="sm:hidden">Search...</span>
+          <span className="sm:hidden truncate">Search</span>
         </span>
         <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-code rounded bg-surface-panel border border-surface-border text-text-secondary whitespace-nowrap shrink-0">
           Ctrl K

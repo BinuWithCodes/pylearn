@@ -174,7 +174,7 @@ export function Shell() {
   }, []);
 
   return (
-    <div className="h-screen bg-surface-desktop text-text-primary flex flex-col overflow-hidden relative font-ui">
+    <div className="h-[100dvh] bg-surface-desktop text-text-primary flex flex-col overflow-hidden relative font-ui">
       {quotaWarning && (
         <div className="bg-led-amber/15 text-led-amber border-b border-led-amber px-4 py-1.5 text-xs text-center font-code shrink-0 z-toast">
           {t(ui.settings.quotaWarning)}
